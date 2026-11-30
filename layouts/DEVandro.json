@@ -141,6 +141,14 @@
                   "active": "changes",
                   "children": [
                     {
+                      "id": "files",
+                      "type": "block",
+                      "content": {
+                        "mod": "files"
+                      },
+                      "children": []
+                    },
+                    {
                       "id": "changes",
                       "type": "block",
                       "content": {
