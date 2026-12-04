@@ -17,6 +17,7 @@
 /mods/*
 !/mods/my-spaces/
 !/mods/my-agents/
+!/mods/my-files/
 !/mods/worktree-new/
 !/mods/worktree-new-claude/
 !/mods/worktree-open/

@@ -16,10 +16,12 @@
 # - The space is left unnamed so it nests under the repo in Herdr's sidebar.
 # - With --task, the space starts `claude` with that first message.
 #   --no-agent opens only a shell. --focus switches to the new space.
+# - Repo with devbox.json (MSR): claude starts inside the devbox environment
+#   and the pane drops into `devbox shell` when it exits.
 # Run it from inside the repo (any checkout of it).
 set -euo pipefail
 
-usage() { sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+usage() { sed -n '2,/^set -e/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 
 branch="" name="" task="" base="HEAD" agent=1 focus=false
 while [[ $# -gt 0 ]]; do
@@ -66,7 +68,14 @@ fi
 
 args=(do space.new --folder "$path" --focus "$focus")
 if [[ $agent -eq 1 && -n "$task" ]]; then
-  args+=(--argv '["claude"]' --task "$task")
+  if [[ -f "$path/devbox.json" ]]; then
+    # Devbox repo (MSR): claude runs in the devbox environment, then the pane
+    # stays in `devbox shell`. Herdr appends the task as the last argument
+    # ($1 here); shellenv keeps it literal, `devbox run` would re-parse it.
+    args+=(--argv '["bash","-c","eval \"$(devbox shellenv --init-hook)\" && claude \"$1\"; exec devbox shell","herdr-devbox"]' --task "$task")
+  else
+    args+=(--argv '["claude"]' --task "$task")
+  fi
 fi
 "${HERDR_APP_BIN:-$HOME/.local/bin/herdr-app}" "${args[@]}"
 

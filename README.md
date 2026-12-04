@@ -75,6 +75,8 @@ herdr-worktree slice/alarm-history --base origin/main --task "Implement …"
 - The **branch** keeps your team's format and is pushed as is (no `worktree-…` names to rename).
 - The **folder** is Herdr's: `~/.herdr/worktrees/<repo>/<branch with / as ->`, also the space name.
   Set `"worktrees": {"directory": "…"}` in `settings.json` to move it.
+- **Devbox repos** (a `devbox.json` in the repo): Claude starts inside the devbox environment
+  (its own `claude`, `gh`, `node`, …), and the pane drops into `devbox shell` when Claude exits.
 - `--task` starts `claude` in the new space with that first message; `--no-agent` opens
   only a shell; `--focus` switches to it; `--name` overrides the folder name.
 
@@ -105,7 +107,7 @@ cd /tmp/herdr-setup
 The script copies the layout, the mods and the themes into
 `~/.config/herdr-app` and `herdr-worktree` into `~/.local/bin`, **skips anything that already exists**, runs
 `herdr-app check` on the mods and switches to `DEVandro-light` (or `DEVandro` with `--full`). With `--full` it also tells you which cockpit mods you still need to add (see [Cockpit tools](#cockpit-tools)); the layout loads without them, their panel is just empty. It makes no network
-calls. Add `--keys` to install `keys.json` too (see below). Set
+calls. It asks whether to turn on the **Files panel** (file explorer, a button at the top right of the tab bar); `--files` / `--no-files` answer for it. Add `--keys` to install `keys.json` too (see below). Set
 `HERDR_APP_HOME` to install somewhere other than `~/.config/herdr-app`.
 
 <details>

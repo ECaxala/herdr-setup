@@ -6,6 +6,8 @@
 #   ./install.sh            copy the DEVandro-light layout, mods and themes; skip anything that exists
 #   ./install.sh --full     also install the DEVandro cockpit layout and check for its extra mods (README, "Cockpit tools")
 #   ./install.sh --keys     also install keys.json (existing one is backed up)
+#   ./install.sh --files    turn on the Files panel (file explorer, button in the tab bar) without asking
+#   ./install.sh --no-files leave the Files panel as it is without asking
 #   ./install.sh --dry-run  show what would happen, change nothing
 #
 # Also copies bin/herdr-worktree to ~/.local/bin (HERDR_BIN_DIR picks another).
@@ -26,12 +28,15 @@ BIN_DIR=${HERDR_BIN_DIR:-$HOME/.local/bin}
 FULL=0
 KEYS=0
 DRY=0
+FILES=ask
 for arg in "$@"; do
   case $arg in
     --full) FULL=1; LAYOUT=DEVandro ;;
     --keys) KEYS=1 ;;
+    --files) FILES=yes ;;
+    --no-files) FILES=no ;;
     --dry-run) DRY=1 ;;
-    -h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option: $arg" >&2; exit 2 ;;
   esac
 done
@@ -78,6 +83,42 @@ if [ "$KEYS" = 1 ]; then
   echo "copy   $HOME_DIR/keys.json"
   echo "note   ctrl-h/j/k/l now navigate tabs and spaces; the shell no longer gets them"
   run cp "$SRC/keys.json" "$HOME_DIR/keys.json"
+fi
+
+# The Files panel is a button in the tab bar, shown when "files" is in the
+# shared "workspace.panels" list (shared.json). Herdr's welcome sets it on a
+# fresh home; this does the same for an existing one, keeping other entries.
+if [ "$FILES" = ask ]; then
+  FILES=no
+  if [ -t 0 ] && [ "$DRY" = 0 ]; then
+    printf "\nTurn on the Files panel (file explorer, button in the tab bar)? [Y/n] "
+    read -r ans || ans=n
+    case $ans in n|N) ;; *) FILES=yes ;; esac
+  fi
+fi
+if [ "$FILES" = yes ]; then
+  if [ "$DRY" = 1 ]; then
+    echo "  would: add \"files\" to workspace.panels in $HOME_DIR/shared.json"
+  elif command -v python3 >/dev/null 2>&1; then
+    python3 -I - "$HOME_DIR/shared.json" <<'PY' && echo "files  Files panel on (restart Herdr if the tab bar button does not appear)"
+import json, os, sys
+path = sys.argv[1]
+try:
+    with open(path) as f:
+        data = json.load(f)
+except FileNotFoundError:
+    data = {}
+panels = data.get("workspace.panels") or []
+if "files" not in panels:
+    data["workspace.panels"] = panels + ["files"]
+tmp = path + ".tmp.install"
+with open(tmp, "w") as f:
+    json.dump(data, f)
+os.replace(tmp, path)
+PY
+  else
+    echo "python3 not found: turn the Files panel on in Herdr's welcome (cmd-shift-p, Welcome)." >&2
+  fi
 fi
 
 [ "$DRY" = 1 ] && { echo; echo "Dry run: nothing changed."; exit 0; }
