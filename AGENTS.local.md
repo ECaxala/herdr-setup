@@ -30,11 +30,12 @@
 - `my-spaces` shows `folder-tree.svg` (Lucide) for worktree spaces instead of the branch icon.
 
 ## Redpen
-- `redpen` (`cmd-shift-a`): my own mod, published standalone as `ECaxala/herdr-redpen`
-  (source in `~/projects/personal/herdr-redpen`, not in this repo). Comment on the focused
-  agent's last reply and send the comments back. Develop there; install into this home with
-  `REDPEN_SRC=~/projects/personal/herdr-redpen sh ~/projects/personal/herdr-redpen/install.sh`.
-  Don't edit `mods/redpen` here directly: the next install replaces it.
+- `redpen` + launchers `redpen-messages` (`cmd-shift-a`) and `redpen-files` (`cmd-alt-a`) + `redpen-card`:
+  my own mod, published standalone as `ECaxala/herdr-redpen` (source in `~/projects/personal/herdr-redpen`,
+  not in this repo). One Redpen tab per space: annotate agents' replies or the repository's files and send
+  the notes to an agent. It has a Rust engine (`mods/redpen/bin/redpen`). Develop there; install into this
+  home with `REDPEN_SRC=~/projects/personal/herdr-redpen sh ~/projects/personal/herdr-redpen/install.sh`.
+  Don't edit `mods/redpen*` here directly: the next install replaces them.
 
 ## Themes
 - Each `themes/*.json` (except win98) sets `colors.chrome` to its palette's sidebar color

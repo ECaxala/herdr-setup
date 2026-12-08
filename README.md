@@ -26,9 +26,9 @@ Pick one of two versions:
   and opens it as its own space, `cmd-alt-n` does the same and starts Claude in it,
   `cmd-shift-o` reopens an existing one. Worktree spaces sit under their repo with a
   folder-tree icon. Details [below](#worktrees).
-- **Comment on an agent's last reply** with [Redpen](https://github.com/ECaxala/herdr-redpen)
-  (separate install): `cmd-shift-a` opens the reply as a document, you mark passages and
-  comment, Send hands the comments to the agent.
+- **Mark up agents' replies and files** with [Redpen](https://github.com/ECaxala/herdr-redpen)
+  (separate install): a Redpen tab per space; `cmd-shift-a` shows the agents' recent replies,
+  `cmd-alt-a` the repository's files. You mark passages, Send hands the notes to the agent you pick.
 - **Tabs, split terminals as cards, status bar:** Herdr's standard layout, with the
   Files/Changes panels removed to keep it quiet.
 
@@ -150,7 +150,7 @@ so the shell no longer gets them.
 | `cmd-b` | fold / unfold the sidebar (needs `my-agents`) |
 | `cmd-g` / `cmd-shift-g` | git view in its own tab / as sidebar (needs `gitview`) |
 | `cmd-shift-n` / `cmd-alt-n` / `cmd-shift-o` | new worktree / new worktree with Claude / open worktree |
-| `cmd-shift-a` | comment on the focused agent's last reply (needs [Redpen](https://github.com/ECaxala/herdr-redpen)) |
+| `cmd-shift-a` / `cmd-alt-a` | Redpen: annotate agent replies / files (needs [Redpen](https://github.com/ECaxala/herdr-redpen)) |
 
 ## What's in the repo
 
