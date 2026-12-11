@@ -30,6 +30,7 @@
 - `my-spaces` shows `folder-tree.svg` (Lucide) for worktree spaces instead of the branch icon.
 
 ## Redpen
+- `ctrl-shift-.` opens `redpen-quick` over the current agent pane for a note on a recent reply.
 - `redpen` + launchers `redpen-messages` (`cmd-shift-a`) and `redpen-files` (`cmd-alt-a`) + `redpen-card`:
   my own mod, published standalone as `ECaxala/herdr-redpen` (source in `~/projects/personal/herdr-redpen`,
   not in this repo). One Redpen tab per space: annotate agents' replies or the repository's files and send

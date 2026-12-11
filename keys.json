@@ -74,7 +74,8 @@
     "cmd-alt-n": "mod.open:worktree-new-claude",
     "cmd-shift-o": "mod.open:worktree-open",
     "cmd-shift-a": "mod.open:redpen-messages",
-    "cmd-alt-a": "mod.open:redpen-files"
+    "cmd-alt-a": "mod.open:redpen-files",
+    "ctrl-shift-.": "mod.open:redpen-quick"
   },
   "terminal": {
     "cmd-f": "terminal.search",
